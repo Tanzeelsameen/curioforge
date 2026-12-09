@@ -21,8 +21,6 @@ interface StageResult {
 
 type Handler = (state: ShellState, args: string[], stdin: string[] | null) => StageResult;
 
-const OPERATORS = new Set(["|", "&&", ">", ">>"]);
-
 export function tokenize(line: string): { value: string; operator: boolean }[] {
   const tokens: { value: string; operator: boolean }[] = [];
   let current = "";
