@@ -64,13 +64,13 @@ export function NetworkActivity({ activity, onChange, result }: ActivityProps<Ne
             </span>
           )}
         </div>
-        <ol className="mt-4 grid grid-cols-1 gap-2 sm:grid-cols-4 lg:grid-cols-7">
+        <ol className="mt-4 grid grid-cols-[repeat(auto-fit,minmax(138px,1fr))] gap-2">
           {STAGE_ORDER.map((stage, index) => {
             const Icon = STAGE_ICONS[stage];
             const status = statusOf(stage);
             const knobs = activity.knobs.filter((knob) => knob.stage === stage);
             return (
-              <li key={stage} className="relative">
+              <li key={stage} className="relative min-w-0">
                 <div
                   className={`flex h-full flex-col rounded-lg border p-2.5 transition-colors duration-300 ${
                     status === "ok" ? "border-green/40 bg-green/[0.05]" : status === "fail" ? "border-rose/50 bg-rose/[0.07]" : "border-line bg-ink-900"
@@ -78,14 +78,14 @@ export function NetworkActivity({ activity, onChange, result }: ActivityProps<Ne
                 >
                   <div className="flex items-center gap-2">
                     <Icon className={`h-4 w-4 shrink-0 ${status === "ok" ? "text-green" : status === "fail" ? "text-rose" : "text-fg-dim"}`} aria-hidden />
-                    <span className="text-[12px] font-medium text-fg">{STAGE_LABELS[stage]}</span>
+                    <span className="min-w-0 text-[12px] font-medium leading-tight text-fg">{STAGE_LABELS[stage]}</span>
                     <span className="ml-auto font-mono text-[10px] text-fg-dim">{index + 1}</span>
                   </div>
                   <p className="sr-only">{status === "ok" ? "reached" : status === "fail" ? "failed here" : "not reached yet"}</p>
                   {knobs.map((knob) => (
                     <label key={knob.id} className="mt-2 block text-[11px] text-fg-muted">
                       {knob.label}
-                      <select value={config[knob.id] ?? ""} onChange={(event) => change(knob.id, event.target.value)} className={`${FIELD_CLASS} mt-1 h-8 px-1.5 text-[11.5px]`}>
+                      <select value={config[knob.id] ?? ""} onChange={(event) => change(knob.id, event.target.value)} className={`${FIELD_CLASS} mt-1 h-8 w-full px-1.5 text-[11.5px]`}>
                         {knob.options.map((option) => (
                           <option key={option.value} value={option.value}>
                             {option.label}

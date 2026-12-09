@@ -38,7 +38,7 @@ export function ArchitectureActivity({ activity, onChange, result }: ActivityPro
         <span className="text-fg">{source ? `Now pick where ${node(source)?.label} sends requests, or pick it again to cancel.` : "Pick a starting component."}</span>
       </p>
       <div className="scroll-thin overflow-x-auto rounded-xl border border-line">
-      <div className="relative min-w-[640px] bg-ink-900/50 grid-faint" style={{ aspectRatio: `${WIDTH} / ${HEIGHT}` }}>
+      <div className="relative min-w-[540px] bg-ink-900/50 grid-faint" style={{ aspectRatio: `${WIDTH} / ${HEIGHT}` }}>
         <svg viewBox={`0 0 ${WIDTH} ${HEIGHT}`} preserveAspectRatio="none" className="absolute inset-0 h-full w-full" aria-hidden>
           <defs>
             {["#667089", "#5fd6a0", "#f2788a"].map((color, index) => (
@@ -83,7 +83,7 @@ export function ArchitectureActivity({ activity, onChange, result }: ActivityPro
             type="button"
             onClick={() => pick(entry.id)}
             aria-pressed={source === entry.id}
-            className={`absolute w-[118px] -translate-x-1/2 -translate-y-1/2 rounded-lg border bg-ink-850 px-2 py-2 text-center transition-all duration-200 sm:w-[132px] ${
+            className={`absolute w-[104px] -translate-x-1/2 -translate-y-1/2 rounded-lg border bg-ink-850 px-2 py-2 text-center transition-all duration-200 sm:w-[114px] ${
               source === entry.id ? "border-cyan shadow-[0_0_0_4px_rgb(99_210_238/0.15)]" : "border-line-strong hover:border-fg-dim"
             }`}
             style={{ left: `${entry.x}%`, top: `${entry.y}%` }}

@@ -28,7 +28,7 @@ export default function ExplorePage() {
         <h1 className="mt-1.5 text-2xl font-semibold tracking-tight text-fg sm:text-3xl">The CurioForge universe</h1>
         <p className="mt-2 max-w-2xl text-[14px] text-fg-muted">Eight worlds, connected by the skills they share. Select a world to see its territories. One is open today. The others are charted so you can see where each path leads.</p>
       </div>
-      <div className="grid items-start gap-5 lg:grid-cols-[minmax(0,1fr)_380px]">
+      <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-5 lg:grid-cols-[minmax(0,1fr)_380px]">
         <UniverseMap selectedId={selectedId} onSelect={setSelectedId} progressOf={ready ? (id) => universeProgress(progress, id) : undefined} />
         <aside key={universe.id} aria-live="polite" className="panel animate-rise p-5" style={{ "--accent": universe.accent } as React.CSSProperties}>
           <div className="flex items-center gap-3">

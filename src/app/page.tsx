@@ -99,7 +99,7 @@ export default function LandingPage() {
 
         <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6">
           <SectionTitle eyebrow="The universe" title="Eight worlds, joined by the skills they share" />
-          <div className="grid items-start gap-5 lg:grid-cols-[minmax(0,1fr)_340px]">
+          <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-5 lg:grid-cols-[minmax(0,1fr)_340px]">
             <UniverseMap selectedId={selectedId} onSelect={setSelectedId} />
             <aside key={selected.id} aria-live="polite" className="panel animate-rise p-5" style={{ "--accent": selected.accent } as React.CSSProperties}>
               <div className="flex items-center gap-3">

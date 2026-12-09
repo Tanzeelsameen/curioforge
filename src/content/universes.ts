@@ -15,7 +15,7 @@ export const UNIVERSES: Universe[] = [
     accent: "#63d2ee",
     icon: "server",
     desktop: { x: 50, y: 50 },
-    mobile: { x: 50, y: 12 },
+    mobile: { x: 50, y: 11 },
     links: ["cloud", "fullstack", "security", "cs"],
     territories: [
       { id: "linux-land", name: "Linux Land", description: "The command line, the filesystem, permissions and logs.", status: "open", topics: ["Shell", "Files", "Permissions", "Logs"] },
@@ -41,7 +41,7 @@ export const UNIVERSES: Universe[] = [
     accent: "#6a9bff",
     icon: "cloud",
     desktop: { x: 76, y: 24 },
-    mobile: { x: 24, y: 28 },
+    mobile: { x: 24, y: 31 },
     links: ["security", "emerging"],
     territories: [
       charted("cloud-foundations", "Cloud Foundations", "What the cloud is and how the big providers compare.", ["AWS", "Google Cloud", "Azure", "Virtual machines", "Storage"]),
@@ -62,7 +62,7 @@ export const UNIVERSES: Universe[] = [
     accent: "#f2b45a",
     icon: "layers",
     desktop: { x: 24, y: 26 },
-    mobile: { x: 76, y: 28 },
+    mobile: { x: 76, y: 31 },
     links: ["data", "ai", "cs"],
     territories: [
       charted("frontend-fields", "Frontend Fields", "What runs in the browser.", ["HTML", "CSS", "JavaScript", "TypeScript", "React", "Next.js"]),
@@ -83,7 +83,7 @@ export const UNIVERSES: Universe[] = [
     accent: "#a48cff",
     icon: "brain",
     desktop: { x: 16, y: 62 },
-    mobile: { x: 24, y: 46 },
+    mobile: { x: 24, y: 48 },
     links: ["data", "emerging"],
     territories: [
       charted("ai-laboratory", "AI Laboratory", "The foundations of learning from data.", ["Python", "Mathematics", "Data preprocessing", "Machine learning"]),
@@ -104,7 +104,7 @@ export const UNIVERSES: Universe[] = [
     accent: "#5fd6a0",
     icon: "database",
     desktop: { x: 34, y: 84 },
-    mobile: { x: 76, y: 46 },
+    mobile: { x: 76, y: 48 },
     links: ["cs"],
     territories: [
       charted("data-district", "Data District", "Querying and shaping data.", ["SQL", "PostgreSQL", "MongoDB", "Redis", "Data modeling"]),
@@ -124,7 +124,7 @@ export const UNIVERSES: Universe[] = [
     accent: "#f2788a",
     icon: "shield",
     desktop: { x: 84, y: 60 },
-    mobile: { x: 24, y: 64 },
+    mobile: { x: 24, y: 65 },
     links: ["cs"],
     territories: [
       charted("security-fortress", "Security Fortress", "Core ideas and network defence.", ["Security fundamentals", "Network security", "TLS and SSL"]),
@@ -144,7 +144,7 @@ export const UNIVERSES: Universe[] = [
     accent: "#7fd0c4",
     icon: "cpu",
     desktop: { x: 66, y: 84 },
-    mobile: { x: 76, y: 64 },
+    mobile: { x: 76, y: 65 },
     links: [],
     territories: [
       charted("core-caverns", "Core Caverns", "The machine underneath.", ["Operating systems", "Computer networks", "Concurrency", "Multithreading"]),
@@ -164,7 +164,7 @@ export const UNIVERSES: Universe[] = [
     accent: "#c9a7ff",
     icon: "sparkles",
     desktop: { x: 50, y: 12 },
-    mobile: { x: 50, y: 82 },
+    mobile: { x: 50, y: 84 },
     links: [],
     territories: [
       charted("chain-canyon", "Chain Canyon", "Decentralised ledgers and applications.", ["Blockchain", "Web3"]),

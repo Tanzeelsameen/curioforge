@@ -41,7 +41,7 @@ function Links({ pick, className }: { pick: (universe: Universe) => MapPoint; cl
 
 export function UniverseMap({ selectedId, onSelect, progressOf }: UniverseMapProps) {
   return (
-    <div className="relative aspect-[3/5] w-full overflow-hidden rounded-2xl border border-line bg-ink-900/40 sm:aspect-[4/5] md:aspect-[16/9]">
+    <div className="relative h-[780px] w-full overflow-hidden rounded-2xl border border-line bg-ink-900/40 md:aspect-[16/9] md:h-auto">
       <div className="starfield absolute inset-0 opacity-70" aria-hidden />
       <div className="grid-faint absolute inset-0 [mask-image:radial-gradient(ellipse_at_center,black_20%,transparent_75%)]" aria-hidden />
       <Links pick={(universe) => universe.desktop} className="hidden md:block" />
@@ -95,7 +95,7 @@ export function UniverseMap({ selectedId, onSelect, progressOf }: UniverseMapPro
                 </span>
                 <span className="max-w-[9.5rem] text-center">
                   <span className={`block text-[12px] font-medium leading-tight md:text-[13px] ${selected || open ? "text-fg" : "text-fg-muted group-hover:text-fg"}`}>{universe.name}</span>
-                  <span className="mt-0.5 block font-mono text-[10px] uppercase tracking-wider text-fg-dim">
+                  <span className={`mt-0.5 font-mono text-[10px] uppercase tracking-wider text-fg-dim ${open ? "block" : "sr-only md:not-sr-only md:block"}`}>
                     {open ? (progress ? `${progress.done} of ${progress.total} missions` : "open") : "charted, not open yet"}
                   </span>
                 </span>
