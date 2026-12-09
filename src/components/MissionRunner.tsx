@@ -3,7 +3,7 @@
 import { ArrowLeft, ArrowRight, Check, ChevronDown, Lightbulb, Loader2, RotateCcw, Sparkles, Trophy } from "lucide-react";
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { ACHIEVEMENTS, getSkill, getUniverse, missionTotalXp } from "@/content";
+import { ACHIEVEMENTS, getMission, getSkill, getUniverse, missionTotalXp } from "@/content";
 import type { Mission, MissionStep, Submission, ValidationResult } from "@/content/types";
 import { type Reward, levelInfo, recommendations, stepReward } from "@/engine/progress";
 import { validateSubmission } from "@/engine/validate";
@@ -281,6 +281,13 @@ function CompletionPanel({ mission, reward, mode }: { mission: Mission; reward: 
           ))}
         </div>
       </div>
+      {mode === "preview" && getMission(mission.id) && (
+        <div className="mt-7">
+          <LinkButton href={`/mission/${mission.id}`} variant="primary">
+            Play the full mission <ArrowRight className="h-4 w-4" aria-hidden />
+          </LinkButton>
+        </div>
+      )}
       {mode === "live" && (
         <div className="mt-7 flex flex-wrap gap-2">
           {next[0] && (
@@ -306,6 +313,7 @@ export function MissionRunner({ mission, mode, initialStep }: { mission: Mission
   const territory = universe?.territories.find((t) => t.id === mission.territoryId);
   const step = mission.steps[index];
   const record = mode === "live" ? progress.missions[mission.id] : undefined;
+  const root = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     if (mode === "live") begin(mission.id);
@@ -314,11 +322,12 @@ export function MissionRunner({ mission, mode, initialStep }: { mission: Mission
   const advance = (reward: Reward | null) => {
     if (index + 1 < mission.steps.length) setIndex(index + 1);
     else setFinished({ reward });
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    if (mode === "live") window.scrollTo({ top: 0, behavior: "smooth" });
+    else root.current?.scrollIntoView({ block: "start", behavior: "smooth" });
   };
 
   return (
-    <div style={{ "--accent": universe?.accent ?? "#63d2ee" } as React.CSSProperties}>
+    <div ref={root} className="scroll-mt-20" style={{ "--accent": universe?.accent ?? "#63d2ee" } as React.CSSProperties}>
       <div className="mb-5 flex flex-wrap items-center gap-x-4 gap-y-2">
         {mode === "live" && (
           <Link href={`/world/${mission.universeId}`} className="inline-flex items-center gap-1.5 text-[13px] text-fg-muted hover:text-fg">

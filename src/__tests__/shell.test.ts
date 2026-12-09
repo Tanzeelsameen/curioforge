@@ -106,4 +106,15 @@ describe("shell simulator", () => {
     run("docker run -d --name c -p 9000:9999 -e TOKEN=1 api");
     expect(run("curl localhost:9000").output[0]).toContain("reset by peer");
   });
+  it("refuses to grow the simulated disk without bound", () => {
+    const shell = session([{ path: "/home/dev/a.txt", type: "file", content: "x".repeat(400) }]);
+    let rejected = false;
+    for (let round = 0; round < 40 && !rejected; round += 1) {
+      const result = shell.run("cat a.txt a.txt a.txt a.txt a.txt a.txt a.txt a.txt > b.txt && cat b.txt > a.txt");
+      rejected = result.output.join("\n").includes("No space left on device");
+    }
+    expect(rejected).toBe(true);
+    const node = shell.state.fs["/home/dev/a.txt"];
+    expect(node.type === "file" ? node.content.length : 0).toBeLessThan(200_000);
+  });
 });

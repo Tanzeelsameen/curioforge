@@ -435,6 +435,16 @@ function runStage(state: ShellState, words: string[], stdin: string[] | null): S
   return handler(state, args, stdin);
 }
 
+const MAX_STORAGE = 200_000;
+const MAX_ENTRIES = 600;
+const MAX_OUTPUT_LINES = 2000;
+
+function storageUsed(state: ShellState): number {
+  let total = 0;
+  for (const node of Object.values(state.fs)) if (node.type === "file") total += node.content.length;
+  return total;
+}
+
 export function exec(previous: ShellState, line: string): ExecResult {
   const state: ShellState = structuredClone(previous);
   const trimmed = line.trim();
@@ -495,7 +505,17 @@ export function exec(previous: ShellState, line: string): ExecResult {
     } else output.push(...(stream ?? []));
     if (failed) break;
   }
-  return { state, output, explain, clear };
+  if (storageUsed(state) > MAX_STORAGE || Object.keys(state.fs).length > MAX_ENTRIES) {
+    const rejected: ShellState = structuredClone(previous);
+    rejected.history.push(trimmed);
+    return {
+      state: rejected,
+      output: ["bash: write error: No space left on device"],
+      explain: "This simulated disk is small on purpose. The command was not applied. Remove a file or reset the activity.",
+      clear: false,
+    };
+  }
+  return { state, output: output.slice(0, MAX_OUTPUT_LINES), explain, clear };
 }
 
 export function replay(initial: ShellState, commands: string[]): ShellState {

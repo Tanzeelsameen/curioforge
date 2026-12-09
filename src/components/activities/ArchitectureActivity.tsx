@@ -37,6 +37,7 @@ export function ArchitectureActivity({ activity, onChange, result }: ActivityPro
         {activity.prompt}{" "}
         <span className="text-fg">{source ? `Now pick where ${node(source)?.label} sends requests, or pick it again to cancel.` : "Pick a starting component."}</span>
       </p>
+      <p className="text-[12px] text-fg-dim sm:hidden">Swipe the diagram sideways to see every component.</p>
       <div className="scroll-thin overflow-x-auto rounded-xl border border-line">
       <div className="relative min-w-[540px] bg-ink-900/50 grid-faint" style={{ aspectRatio: `${WIDTH} / ${HEIGHT}` }}>
         <svg viewBox={`0 0 ${WIDTH} ${HEIGHT}`} preserveAspectRatio="none" className="absolute inset-0 h-full w-full" aria-hidden>

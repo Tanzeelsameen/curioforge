@@ -41,7 +41,7 @@ function Links({ pick, className }: { pick: (universe: Universe) => MapPoint; cl
 
 export function UniverseMap({ selectedId, onSelect, progressOf }: UniverseMapProps) {
   return (
-    <div className="relative h-[780px] w-full overflow-hidden rounded-2xl border border-line bg-ink-900/40 md:aspect-[16/9] md:h-auto">
+    <div className="relative h-[780px] w-full overflow-hidden rounded-2xl border border-line bg-ink-900/40 md:aspect-[4/3] md:h-auto xl:aspect-[16/9]">
       <div className="starfield absolute inset-0 opacity-70" aria-hidden />
       <div className="grid-faint absolute inset-0 [mask-image:radial-gradient(ellipse_at_center,black_20%,transparent_75%)]" aria-hidden />
       <Links pick={(universe) => universe.desktop} className="hidden md:block" />
