@@ -35,9 +35,11 @@ export function ProgressProvider({ children }: { children: React.ReactNode }) {
   const [ready, setReady] = useState(false);
   const [progress, setProgress] = useState<Progress>(() => emptyProgress(new Date(0)));
   const latest = useRef(progress);
+  const loaded = useRef(false);
 
   const commit = useCallback(
     (next: Progress) => {
+      if (!loaded.current) return;
       latest.current = next;
       setProgress(next);
       void store.save(next);
@@ -47,10 +49,11 @@ export function ProgressProvider({ children }: { children: React.ReactNode }) {
 
   useEffect(() => {
     let cancelled = false;
-    store.load().then((loaded) => {
+    store.load().then((stored) => {
       if (cancelled) return;
-      const initial = loaded ?? emptyProgress(new Date());
+      const initial = stored ?? emptyProgress(new Date());
       latest.current = initial;
+      loaded.current = true;
       setProgress(initial);
       setReady(true);
     });
