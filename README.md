@@ -1,36 +1,54 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# CurioForge
 
-## Getting Started
+Explore. Experiment. Create.
 
-First, run the development server:
+CurioForge is a learning platform where technology is taught through explorable worlds, story-driven missions and hands-on simulators instead of video lessons and quizzes.
+
+## Run it
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Other scripts: `npm run lint`, `npm run typecheck`, `npm test`, `npm run build`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## What is in this build
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- Landing page, onboarding (skippable), home dashboard, universe map, world detail, mission workspace, projects and journeys, profile with skill graph, content studio.
+- One open world, DevOps, with 10 playable missions across Linux, networking, Git, Docker and a final integrated incident.
+- Seven other worlds are charted on the map with their territories and skills. They have no missions and are labelled as not open.
+- Seven activity types rendered by one engine: simulated terminal, container lab, ordering puzzle, matching puzzle, file editing and debugging, network trace, architecture builder.
+- XP, levels, achievements, a daily bonus and a weekly goal. No timers, no streak penalties.
 
-## Learn More
+## How it is built
 
-To learn more about Next.js, take a look at the following resources:
+| Area | Location |
+| --- | --- |
+| Content types and learning packs | `src/content` |
+| Shell, Git and container simulator | `src/engine/shell` |
+| Answer validation | `src/engine/validate.ts` and `src/app/api/validate` |
+| Progress and rewards | `src/engine/progress.ts` |
+| Persistence interface | `src/engine/store.ts` |
+| Execution backend interface | `src/engine/sandbox.ts` |
+| Activity renderers | `src/components/activities` |
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Missions are plain typed data. To add one, add a document to `src/content/missions` and export it from `src/content/index.ts`. The content tests fail if a mission references an unknown skill or if its stored solution does not pass its own validation. The studio page at `/studio` runs the same checks on a pasted draft and plays it in preview.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Simulation, stated plainly
 
-## Deploy on Vercel
+Every terminal and container in this build is a simulator that runs in the browser. It models a small file system, a subset of shell commands, a subset of Git and a subset of the Docker command line. No command typed by a learner is executed on any real machine, and the interface says so wherever a terminal appears.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Answers are checked on the server by replaying the submitted commands through the same deterministic simulator and inspecting the resulting state. That is state validation, not real execution.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+`src/engine/sandbox.ts` defines the interface a real execution backend would implement. A real backend needs isolated, short-lived containers or microVMs per session, CPU, memory, process and time limits, no network by default, and must never run on the application server. None of that exists yet.
+
+## Limits of this build
+
+- No accounts or sign-in. There is one local profile per browser.
+- Progress is stored in `localStorage` behind the `ProgressStore` interface. There is no database. XP is therefore held on the client and can be edited by the learner. A server store is required before XP means anything between users.
+- No leaderboards or social features, because there are no other users.
+- The code editor is a plain text area with line numbers, not a full editor component.
+- Only the DevOps world has missions. Kubernetes, CI/CD and cloud territories are charted only.
+- Cross-technology projects show their real stages. Stages in worlds that are not open cannot be played.
+- The studio checks and previews drafts. It does not save or publish them.
