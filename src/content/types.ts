@@ -165,6 +165,7 @@ export interface FileRule {
   label: string;
   mustMatch?: string;
   mustNotMatch?: string;
+  syntax?: "nginx";
   failLog: string[];
 }
 
@@ -176,6 +177,7 @@ export interface FilesActivity {
   logs: { name: string; lines: string[] }[];
   rules: FileRule[];
   successLog: string[];
+  successSummary?: string;
 }
 
 export interface NetworkKnob {

@@ -9,6 +9,7 @@ import type {
   ValidationResult,
 } from "@/content/types";
 import { traceRequest } from "./network";
+import { type NginxSyntaxError, nginxSyntaxError } from "./nginx";
 import { probeLocalPort } from "./shell/docker";
 import { initShell, replay } from "./shell/exec";
 import { ancestors, commitCount, headSnapshot, isClean } from "./shell/git";
@@ -85,13 +86,18 @@ function summarize(checks: CheckResult[], success: string): ValidationResult {
   };
 }
 
+function nginxTestFailure(file: string, error: NginxSyntaxError): string[] {
+  return ["$ nginx -t", `nginx: [emerg] ${error.message} in ${file}:${error.line}`, "nginx: configuration file test failed"];
+}
+
 export function evaluateFiles(activity: FilesActivity, files: Record<string, string>): ValidationResult {
   const debug = activity.mode === "debug";
   const results = activity.rules.map((rule) => {
     const content = files[rule.file] ?? activity.files.find((f) => f.path === rule.file)?.content ?? "";
     const matchOk = !rule.mustMatch || new RegExp(rule.mustMatch, "im").test(content);
     const absentOk = !rule.mustNotMatch || !new RegExp(rule.mustNotMatch, "im").test(content);
-    return { rule, passed: matchOk && absentOk };
+    const syntaxError = rule.syntax === "nginx" ? nginxSyntaxError(content) : null;
+    return { rule, syntaxError, passed: matchOk && absentOk && !syntaxError };
   });
   const firstFail = results.find((r) => !r.passed);
   const checks: CheckResult[] = debug
@@ -103,8 +109,12 @@ export function evaluateFiles(activity: FilesActivity, files: Record<string, str
   return {
     passed: !firstFail,
     checks,
-    output: firstFail ? firstFail.rule.failLog : activity.successLog,
-    summary: firstFail ? (debug ? "Not fixed yet." : "Some requirements are not met yet.") : debug ? "Fixed. The system is healthy." : "Every requirement is met.",
+    output: firstFail ? (firstFail.syntaxError ? nginxTestFailure(firstFail.rule.file, firstFail.syntaxError) : firstFail.rule.failLog) : activity.successLog,
+    summary: firstFail
+      ? debug
+        ? "Not fixed yet."
+        : "Some requirements are not met yet."
+      : (activity.successSummary ?? (debug ? "Fixed. The system is healthy." : "Every requirement is met.")),
   };
 }
 

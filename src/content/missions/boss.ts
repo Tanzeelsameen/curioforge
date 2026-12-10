@@ -180,6 +180,13 @@ export const BOSS_MISSIONS: Mission[] = [
               failLog: ["$ docker compose up -d   (simulated)", "api  | Loading configuration from environment", "api  | Error: missing required environment variable DATABASE_URL", "api exited with code 1"],
             },
             {
+              id: "proxy-syntax",
+              file: "nginx.conf",
+              label: "nginx.conf is still a valid configuration",
+              syntax: "nginx",
+              failLog: ["$ nginx -t", "nginx: configuration file test failed"],
+            },
+            {
               id: "upstream",
               file: "nginx.conf",
               label: "The proxy forwards to the port the api listens on",
@@ -202,6 +209,7 @@ export const BOSS_MISSIONS: Mission[] = [
             "proxy  | upstream http://api:3000 reachable",
             "Configuration is fixed. The running api container still has the old environment: it must be recreated.",
           ],
+          successSummary: "Configuration fixed. The api container still has to be recreated.",
         },
         hints: [
           "The log names the exact variable the application expects. Does the Compose file provide a variable with that name?",
