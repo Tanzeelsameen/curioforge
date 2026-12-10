@@ -5,6 +5,7 @@ import {
   type ShellState,
   GENERIC_SPEC,
   resolvePath,
+  longId,
   shortId,
 } from "./state";
 
@@ -178,7 +179,7 @@ function run(state: ShellState, args: string[]): CommandOutput {
   };
   docker.containers.push(container);
   evaluate(docker, container);
-  if (detached) lines.push(container.id.repeat(2));
+  if (detached) lines.push(longId(container.id));
   else lines.push(...container.logs, container.status === "running" ? "(simulated: the container keeps running in the background)" : "");
   return { lines: lines.filter((line) => line !== "") };
 }
@@ -291,7 +292,7 @@ export function runDocker(state: ShellState, args: string[]): CommandOutput {
       if (rest[0] === "create" && rest[1]) {
         if (docker.networks.includes(rest[1])) return { lines: [`Error response from daemon: network with name ${rest[1]} already exists`] };
         docker.networks.push(rest[1]);
-        return { lines: [shortId(`network:${rest[1]}`).repeat(2)] };
+        return { lines: [longId(shortId(`network:${rest[1]}`))] };
       }
       return { lines: ["Usage: docker network create <name> | docker network ls"] };
     }

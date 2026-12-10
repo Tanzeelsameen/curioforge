@@ -95,6 +95,12 @@ export function shortId(seed: string): string {
   return (hash >>> 0).toString(16).padStart(8, "0").slice(0, 7);
 }
 
+export function longId(short: string): string {
+  let id = short;
+  for (let round = 0; id.length < 64; round += 1) id += shortId(`${short}:${round}`);
+  return id.slice(0, 64);
+}
+
 function ensureParents(fs: Record<string, FsNode>, path: string) {
   const parts = path.split("/").filter(Boolean);
   let current = "";
