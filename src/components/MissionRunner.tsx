@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { ACHIEVEMENTS, getMission, getSkill, getUniverse, missionTotalXp } from "@/content";
 import type { Mission, MissionStep, Submission, ValidationResult } from "@/content/types";
-import { type Reward, levelInfo, recommendations, stepReward } from "@/engine/progress";
+import { type Reward, completionBonus, levelInfo, recommendations, stepReward } from "@/engine/progress";
 import { validateSubmission } from "@/engine/validate";
 import { ActivityRenderer, defaultSubmission, describeActivity } from "./activities/registry";
 import { ResultChecks } from "./activities/shared";
@@ -240,7 +240,10 @@ function StepWorkspace({ mission, step, mode, isLast, onContinue }: StepWorkspac
 function CompletionPanel({ mission, reward, mode }: { mission: Mission; reward: Reward | null; mode: Mode }) {
   const { progress } = useProgress();
   const record = progress.missions[mission.id];
-  const earned = record ? Object.values(record.stepsDone).reduce((sum, entry) => sum + entry.xp, 0) : 0;
+  const stepEntries = record ? Object.values(record.stepsDone) : [];
+  const stepXp = stepEntries.reduce((sum, entry) => sum + entry.xp, 0);
+  const noReveal = stepEntries.every((entry) => !entry.revealed);
+  const bonus = record?.completedAt ? completionBonus(mission, !noReveal) : 0;
   const next = recommendations(progress, 2).filter((entry) => entry.id !== mission.id);
   const unlocked = (reward?.achievements ?? []).map((id) => ACHIEVEMENTS.find((a) => a.id === id)).filter((a) => a !== undefined);
   const level = levelInfo(progress.xp);
@@ -257,7 +260,7 @@ function CompletionPanel({ mission, reward, mode }: { mission: Mission; reward: 
       ) : (
         <>
           <p className="mt-3 text-[14px] text-fg-muted">
-            You earned <span className="font-mono text-fg">{earned} XP</span> across {mission.steps.length} validated steps{record && Object.values(record.stepsDone).every((entry) => !entry.revealed) ? ", without revealing a single solution" : ""}. You are level {level.level} with {progress.xp} XP.
+            You earned <span className="font-mono text-fg">{stepXp + bonus} XP</span>: {stepXp} across {mission.steps.length} validated steps{record && noReveal ? ", without revealing a single solution" : ""}, plus a {bonus} XP completion bonus. You are level {level.level} with {progress.xp} XP.
           </p>
           {unlocked.length > 0 && (
             <ul className="mt-5 grid gap-2 sm:grid-cols-2">

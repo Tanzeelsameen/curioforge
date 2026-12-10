@@ -103,6 +103,10 @@ export function stepReward(step: MissionStep, hints: number, revealed: boolean):
   return Math.round(step.xp * Math.max(0.55, 1 - 0.15 * hints));
 }
 
+export function completionBonus(mission: Mission, anyReveal: boolean): number {
+  return anyReveal ? Math.round(mission.completionXp / 2) : mission.completionXp;
+}
+
 export function missionState(progress: Progress, mission: Mission): MissionState {
   const record = progress.missions[mission.id];
   if (record?.completedAt) return "completed";
@@ -185,7 +189,7 @@ export function completeStep(input: Progress, mission: Mission, stepId: string, 
     lines.push({ label: "Daily quest: one validated challenge today", xp: DAILY_BONUS });
   }
   if (missionCompleted) {
-    const bonus = anyReveal ? Math.round(mission.completionXp / 2) : mission.completionXp;
+    const bonus = completionBonus(mission, anyReveal);
     lines.push({ label: anyReveal ? "Mission complete" : "Mission complete, no solutions revealed", xp: bonus });
     const week = weekKey(now);
     const doneThisWeek = MISSIONS.filter((m) => {
