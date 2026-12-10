@@ -274,6 +274,7 @@ export const NETWORK_MISSIONS: Mission[] = [
               file: "/etc/nginx/conf.d/shop.conf",
               label: "The config passes nginx -t",
               mustMatch: "proxy_pass\\s+\\S+\\s*;",
+              syntax: "nginx",
               failLog: [
                 "$ nginx -t",
                 'nginx: [emerg] invalid number of arguments in "proxy_pass" directive in /etc/nginx/conf.d/shop.conf:7',
