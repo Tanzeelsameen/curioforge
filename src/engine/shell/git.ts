@@ -188,15 +188,19 @@ function commit(state: ShellState, git: GitState, args: string[]): CommandOutput
 }
 
 function log(git: GitState, args: string[]): CommandOutput {
-  let cursor = git.branches[git.branch];
-  if (!cursor) return { lines: [`fatal: your current branch '${git.branch}' does not have any commits yet`] };
+  const head = git.branches[git.branch];
+  if (!head) return { lines: [`fatal: your current branch '${git.branch}' does not have any commits yet`] };
   const oneline = args.includes("--oneline");
+  const reachable = ancestors(git, head);
+  const newestFirst: GitCommit[] = Object.values(git.commits).filter((entry) => reachable.has(entry.id)).reverse();
   const lines: string[] = [];
-  while (cursor) {
-    const entry: GitCommit = git.commits[cursor];
+  for (const entry of newestFirst) {
     if (oneline) lines.push(`${entry.id} ${entry.message}`);
-    else lines.push(`commit ${entry.id}`, "Author: you <you@curioforge.local>", "", `    ${entry.message}`, "");
-    cursor = entry.parents[0] ?? null;
+    else {
+      lines.push(`commit ${entry.id}`);
+      if (entry.parents.length > 1) lines.push(`Merge: ${entry.parents.join(" ")}`);
+      lines.push("Author: you <you@curioforge.local>", "", `    ${entry.message}`, "");
+    }
   }
   return { lines };
 }
